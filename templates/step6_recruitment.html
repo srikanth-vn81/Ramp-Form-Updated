@@ -4,37 +4,22 @@
 <div class="row justify-content-center">
     <div class="col-lg-10">
         <div class="card shadow-sm border-0">
-            <div class="card-header bg-warning text-dark">
+            <div class="card-header bg-warning text-dark d-flex align-items-center justify-content-between">
                 <h6 class="card-title mb-0 fw-bold">
                     <i class="fas fa-user-tie me-2"></i>Recruitment Planning
                 </h6>
-            </div>
-            <div class="card-body">
-                <!-- Site Configuration Toggle -->
-                <div class="mb-4">
-                    <h6 class="fw-bold text-dark mb-3">
-                        <i class="fas fa-question-circle me-2"></i>Do you need Site Configuration?
-                    </h6>
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="d-flex gap-4">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="site_config_needed" id="site_config_yes" value="yes">
-                                    <label class="form-check-label fw-semibold" for="site_config_yes">
-                                        <i class="fas fa-check-circle text-success me-1"></i>Yes
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="site_config_needed" id="site_config_no" value="no">
-                                    <label class="form-check-label fw-semibold" for="site_config_no">
-                                        <i class="fas fa-times-circle text-danger me-1"></i>No
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <div class="form-check form-check-inline p-1 mb-0">
+                        <input class="form-check-input" type="radio" name="site_config_needed" id="site_config_yes" value="yes">
+                        <label class="form-check-label small fw-semibold ms-1" for="site_config_yes">Yes</label>
+                    </div>
+                    <div class="form-check form-check-inline p-1 mb-0">
+                        <input class="form-check-input" type="radio" name="site_config_needed" id="site_config_no" value="no">
+                        <label class="form-check-label small fw-semibold ms-1" for="site_config_no">No</label>
                     </div>
                 </div>
-
+            </div>
+            <div class="card-body">
                 <!-- Country Headcount Summary Cards -->
                 <div class="mb-4" id="headcount-summary-section" style="display: none;">
                     <h6 class="fw-bold text-dark mb-3">
@@ -705,22 +690,18 @@ document.addEventListener('DOMContentLoaded', function() {
         // Country code to short names (2 words max)
         const countryNames = {
             'CAN': 'Canada',
-            'COL': 'Colombia', 
-            'HKG': 'Hong Kong',
+            'COL': 'Colombia',
+            'EGY': 'Egypt',
             'IND': 'India',
-            'MEX': 'Mexico',
-            'PAN': 'Panama',
             'PHL': 'Philippines',
-            'POL': 'Poland',
             'TTO': 'Trinidad Tobago',
             'USA': 'USA'
         };
         
         // Country flag emojis for visual appeal
         const countryFlags = {
-            'CAN': '🇨🇦', 'COL': '🇨🇴', 'HKG': '🇭🇰', 'IND': '🇮🇳', 
-            'MEX': '🇲🇽', 'PAN': '🇵🇦', 'PHL': '🇵🇭', 'POL': '🇵🇱', 
-            'TTO': '🇹🇹', 'USA': '🇺🇸'
+            'CAN': '🇨🇦', 'COL': '🇨🇴', 'EGY': '🇪🇬', 'IND': '🇮🇳',
+            'PHL': '🇵🇭', 'TTO': '🇹🇹', 'USA': '🇺🇸'
         };
         
         if (Object.keys(countryHeadcounts).length > 0) {
@@ -787,9 +768,8 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Country names mapping
         const countryNames = {
-            'CAN': 'CAN', 'COL': 'COL', 'HKG': 'HKG', 'IND': 'IND',
-            'MEX': 'MEX', 'PAN': 'PAN', 'PHL': 'PHL', 'POL': 'POL',
-            'TTO': 'TTO', 'USA': 'USA'
+            'CAN': 'CAN', 'COL': 'COL', 'EGY': 'EGY', 'IND': 'IND',
+            'PHL': 'PHL', 'TTO': 'TTO', 'USA': 'USA'
         };
         
         // Clear existing content
@@ -814,19 +794,12 @@ document.addEventListener('DOMContentLoaded', function() {
             'COL': [
                 { value: 'medellin', text: 'Medellin' }
             ],
-            'HKG': [
-                { value: 'hong-kong', text: 'Hong Kong' }
+            'EGY': [
+                { value: 'cairo', text: 'Cairo' }
             ],
             'IND': [
                 { value: 'noida', text: 'Noida' },
                 { value: 'noida-02', text: 'Noida 02' }
-            ],
-            'MEX': [
-                { value: 'mexico-city-02', text: 'Mexico City 02' },
-                { value: 'mexico-city-03', text: 'Mexico City 03' }
-            ],
-            'PAN': [
-                { value: 'panama-city', text: 'Panama City' }
             ],
             'PHL': [
                 { value: 'bacolod-city', text: 'Bacolod City' },
@@ -846,9 +819,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 { value: 'santa-rosa', text: 'Santa Rosa' },
                 { value: 'santa-rosa-02', text: 'Santa Rosa 02' },
                 { value: 'talisay-city', text: 'Talisay City' }
-            ],
-            'POL': [
-                { value: 'warsaw', text: 'Warsaw' }
             ],
             'TTO': [
                 { value: 'barataria', text: 'Barataria' },
@@ -1111,19 +1081,12 @@ document.addEventListener('DOMContentLoaded', function() {
             'COL': [
                 { value: 'medellin', text: 'Medellin' }
             ],
-            'HKG': [
-                { value: 'hong-kong', text: 'Hong Kong' }
+            'EGY': [
+                { value: 'cairo', text: 'Cairo' }
             ],
             'IND': [
                 { value: 'noida', text: 'Noida' },
                 { value: 'noida-02', text: 'Noida 02' }
-            ],
-            'MEX': [
-                { value: 'mexico-city-02', text: 'Mexico City 02' },
-                { value: 'mexico-city-03', text: 'Mexico City 03' }
-            ],
-            'PAN': [
-                { value: 'panama-city', text: 'Panama City' }
             ],
             'PHL': [
                 { value: 'bacolod-city', text: 'Bacolod City' },
@@ -1143,9 +1106,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 { value: 'santa-rosa', text: 'Santa Rosa' },
                 { value: 'santa-rosa-02', text: 'Santa Rosa 02' },
                 { value: 'talisay-city', text: 'Talisay City' }
-            ],
-            'POL': [
-                { value: 'warsaw', text: 'Warsaw' }
             ],
             'TTO': [
                 { value: 'barataria', text: 'Barataria' },
@@ -1332,6 +1292,9 @@ document.addEventListener('DOMContentLoaded', function() {
         if (siteConfigNeeded === 'yes') {
             document.getElementById('site_config_yes').checked = true;
             document.getElementById('site_config_no').checked = false;
+        } else if (siteConfigNeeded === 'no') {
+            document.getElementById('site_config_yes').checked = false;
+            document.getElementById('site_config_no').checked = true;
         } else {
             document.getElementById('site_config_yes').checked = false;
             document.getElementById('site_config_no').checked = false;

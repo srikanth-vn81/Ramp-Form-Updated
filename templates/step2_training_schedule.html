@@ -7,52 +7,115 @@
 <div class="row">
     <div class="col-lg-8 mx-auto">
         <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
+            <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between">
                 <h6 class="card-title mb-0">
                     <i class="fas fa-calendar-alt me-2"></i>Training Support
                 </h6>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <div class="form-check form-check-inline p-1 mb-0">
+                        <input class="form-check-input" type="radio" name="training-availability" id="training-available" value="available" onchange="toggleTrainingDetails()">
+                        <label class="form-check-label small fw-semibold text-white-50 ms-1" for="training-available">Available</label>
+                    </div>
+                    <div class="form-check form-check-inline p-1 mb-0">
+                        <input class="form-check-input" type="radio" name="training-availability" id="training-unavailable" value="unavailable" onchange="toggleTrainingDetails()">
+                        <label class="form-check-label small fw-semibold text-white-50 ms-1" for="training-unavailable">Unavailable</label>
+                    </div>
+                </div>
             </div>
             <div class="card-body">
-                <!-- Training Support Availability Section -->
-                <div class="mb-4">
-                    <div class="form-label fw-bold text-success mb-3">
-                        <i class="fas fa-question-circle me-2"></i>Training Support Availability
+                <!-- Training Support Content (Initially Hidden) -->
+                <div id="training-support-content" style="display: none;">
+                <!-- LOB Details Card (replicate from Program Details) -->
+                <div class="card border shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="card-title mb-0 fw-bold">
+                            <i class="fas fa-building me-2"></i>LOB Details
+                        </h6>
                     </div>
-                    <div class="card border-0 shadow-sm bg-light">
-                        <div class="card-body p-4">
-                            <div class="row g-3">
-                                <div class="col-12">
-                                    <label class="form-label fw-bold text-dark mb-3">
-                                        Do you have Training Support Details?
-                                    </label>
-                                    <div class="row g-3">
-                                        <div class="col-md-6">
-                                            <div class="form-check form-check-inline p-3 border rounded bg-white shadow-sm">
-                                                <input class="form-check-input" type="radio" name="training-availability" id="training-available" value="available" onchange="toggleTrainingDetails()">
-                                                <label class="form-check-label fw-bold text-success ms-2" for="training-available">
-                                                    <i class="fas fa-check-circle me-2"></i>Available
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-check form-check-inline p-3 border rounded bg-white shadow-sm">
-                                                <input class="form-check-input" type="radio" name="training-availability" id="training-unavailable" value="unavailable" onchange="toggleTrainingDetails()">
-                                                <label class="form-check-label fw-bold text-secondary ms-2" for="training-unavailable">
-                                                    <i class="fas fa-times-circle me-2"></i>Currently Unavailable
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    <i class="fas fa-hashtag me-1"></i>LOB Count
+                                </label>
+                                {{ form.lob_count(class="form-control", id="training_lob_count", placeholder="Enter number of LOBs") }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    <i class="fas fa-edit me-1"></i>LOB Names
+                                </label>
+                                <input type="text" class="form-control" id="training-lob-names-input"
+                                       placeholder="Type LOB names separated by commas"
+                                       style="border: 2px solid #e3e6f0; border-radius: 0.375rem;">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <small class="form-text text-muted" id="training-lob-info-text">
+                                    <i class="fas fa-info-circle me-1"></i>Enter LOB names separated by commas. Select a LOB below to configure Training Support for each.
+                                </small>
+                                <div id="training-lob-validation-message" class="mt-2" style="display: none;"></div>
+                            </div>
+                        </div>
+                        <!-- LOB Selector Cards -->
+                        <div class="row mt-4" id="training-lob-checkboxes-section" style="display: none;">
+                            <div class="col-12">
+                                <label class="form-label">
+                                    <i class="fas fa-check-square me-1"></i>Select LOB for Training Support
+                                </label>
+                                <div id="training-lob-checkboxes-container" class="row g-3"></div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Training Support Content (Initially Hidden) -->
-                <div id="training-support-content" style="display: none;">
+                <!-- Training Details + Trainer Details (per selected LOB). Visible when Training Support is Available. -->
+                <div id="training-per-lob-section">
+                    <div class="d-flex align-items-center mb-2">
+                        <small class="badge bg-info text-dark ms-0" id="training-selected-lob-badge">Select a LOB above to configure training for each, or enter LOB names first</small>
+                    </div>
+                <div class="card border shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="card-title mb-0 fw-bold">
+                            <i class="fas fa-graduation-cap me-2"></i>Training Details
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold mb-2">Training Duration</label>
+                                <div class="d-flex gap-2 align-items-center flex-nowrap">
+                                    <div class="flex-grow-1" style="min-width: 0;">
+                                        {{ form.training_duration(class="form-select w-100", id="training_duration") }}
+                                    </div>
+                                    <div id="training-duration-number-container" class="flex-shrink-0" style="display: none; width: 80px;">
+                                        {{ form.training_duration_number(class="form-select", id="training_duration_number") }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold mb-2">Nesting Duration</label>
+                                <div class="d-flex gap-2 align-items-center flex-nowrap">
+                                    <div class="flex-grow-1" style="min-width: 0;">
+                                        {{ form.nesting_duration(class="form-select w-100", id="nesting_duration") }}
+                                    </div>
+                                    <div id="nesting-duration-number-container" class="flex-shrink-0" style="display: none; width: 80px;">
+                                        {{ form.nesting_duration_number(class="form-select", id="nesting_duration_number") }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold mb-2">Training Class Size</label>
+                                {{ form.batch_size(class="form-select w-100", id="batch_size") }}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold mb-2">Support Training (SUP / QA / Trainer)</label>
+                                {{ form.support_training(class="form-select w-100", id="support_training") }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <!-- Trainer Details -->
-                <div id="trainer-details" class="row g-3 mb-4" style="display: none;">
+                <div id="trainer-details" class="row g-3 mb-4">
                     <div class="col-12">
                         <div class="alert alert-info">
                             <h6><i class="fas fa-users me-2"></i>Trainer Details</h6>
@@ -71,7 +134,9 @@
                         {{ form.total_trainers(class="form-control", readonly=true, style="background-color: #f8f9fa; color: #495057;", value="0") }}
                     </div>
                 </div>
+                </div> <!-- End training-per-lob-section -->
 
+                {{ form.lob_training_data(id="lob-training-data") }}
                 </div> <!-- End of training-support-content -->
                 
                 <!-- Save Button at End of Form -->
@@ -89,67 +154,245 @@
 
 {% block extra_js %}
 <script>
+// Per-LOB training data (replicate LOB pattern from Program Details)
+let trainingData = {};
+let currentSelectedTrainingLob = null;
+
 // Toggle Training Support Details based on availability selection
 function toggleTrainingDetails() {
     const selectedRadio = document.querySelector('input[name="training-availability"]:checked');
     const availability = selectedRadio ? selectedRadio.value : '';
     const content = document.getElementById('training-support-content');
-    const trainerDetails = document.getElementById('trainer-details');
     
     if (availability === 'available') {
         content.style.display = 'block';
-        trainerDetails.style.display = 'block';
+        var perLobSection = document.getElementById('training-per-lob-section');
+        if (perLobSection) perLobSection.style.display = 'block';
     } else {
         content.style.display = 'none';
-        trainerDetails.style.display = 'none';
-        // Clear all form data when hiding
+        var perLobSection = document.getElementById('training-per-lob-section');
+        if (perLobSection) perLobSection.style.display = 'none';
+        currentSelectedTrainingLob = null;
         clearTrainingFormData();
     }
 }
 
 // Clear all training form data
 function clearTrainingFormData() {
-    // Clear all select fields
     document.querySelectorAll('select[name="client_trainer"], select[name="internal_trainer"]').forEach(function(select) {
         select.value = '';
     });
-    
-    // Clear total trainers fields
     document.querySelectorAll('input[name="total_trainers"]').forEach(function(input) {
         input.value = '0';
     });
+    ['training_duration', 'training_duration_number', 'nesting_duration', 'nesting_duration_number', 'batch_size', 'support_training'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+    trainingData = {};
+    const hiddenField = document.getElementById('lob-training-data');
+    if (hiddenField) hiddenField.value = '';
+}
+
+// Validate LOB count for training step
+function validateTrainingLobCount(lobNames) {
+    const lobCountField = document.getElementById('training_lob_count');
+    const lobCount = parseInt(lobCountField.value) || 0;
+    const actualCount = lobNames.length;
+    const msgEl = document.getElementById('training-lob-validation-message');
+    if (lobCount === 0) {
+        msgEl.innerHTML = '<div class="alert alert-warning py-2">Please enter LOB Count first.</div>';
+        msgEl.style.display = 'block';
+        return false;
+    }
+    if (actualCount > lobCount) {
+        msgEl.innerHTML = '<div class="alert alert-danger py-2">Too many LOB names. You entered ' + actualCount + ' but specified ' + lobCount + '.</div>';
+        msgEl.style.display = 'block';
+        return false;
+    }
+    if (actualCount < lobCount) {
+        msgEl.innerHTML = '<div class="alert alert-warning py-2">Enter ' + (lobCount - actualCount) + ' more LOB name(s).</div>';
+        msgEl.style.display = 'block';
+        return true;
+    }
+    msgEl.style.display = 'none';
+    return true;
+}
+
+// Process LOB names and generate selector cards
+function processTrainingLobNames() {
+    const input = document.getElementById('training-lob-names-input');
+    const value = (input && input.value.trim()) || '';
+    const msgEl = document.getElementById('training-lob-validation-message');
+    const section = document.getElementById('training-lob-checkboxes-section');
+    const perLobSection = document.getElementById('training-per-lob-section');
+    if (!value) {
+        if (section) section.style.display = 'none';
+        if (perLobSection) perLobSection.style.display = 'none';
+        currentSelectedTrainingLob = null;
+        trainingData = {};
+        updateTrainingFormData();
+        return;
+    }
+    const lobNames = value.split(',').map(function(n) { return n.trim(); }).filter(function(n) { return n.length > 0; });
+    if (lobNames.length === 0) return;
+    if (!validateTrainingLobCount(lobNames)) return;
+    generateTrainingLobCheckboxes(lobNames);
+}
+
+// Generate LOB radio cards for Training Support
+function generateTrainingLobCheckboxes(lobNames) {
+    const container = document.getElementById('training-lob-checkboxes-container');
+    const section = document.getElementById('training-lob-checkboxes-section');
+    if (!container || !section) return;
+    container.innerHTML = '';
+    const colors = ['primary', 'success', 'info', 'warning', 'danger', 'secondary'];
+    const icons = ['fas fa-headset', 'fas fa-tools', 'fas fa-chart-line', 'fas fa-file-invoice-dollar', 'fas fa-cogs', 'fas fa-users-cog'];
+    lobNames.forEach(function(lobName, index) {
+        const color = colors[index % colors.length];
+        const icon = icons[index % icons.length];
+        if (!trainingData[lobName]) {
+            trainingData[lobName] = {
+                training_duration: '', training_duration_number: '', nesting_duration: '', nesting_duration_number: '',
+                batch_size: '', support_training: '', client_trainer: '', internal_trainer: '', total_trainers: 0
+            };
+        }
+        const div = document.createElement('div');
+        div.className = 'col-md-6 col-lg-4';
+        div.innerHTML = '<div class="card border-0 shadow-sm h-100">' +
+            '<div class="card-body p-3 text-center">' +
+            '<div class="form-check d-flex align-items-center justify-content-center mb-0">' +
+            '<input class="form-check-input me-2" type="radio" name="selected-training-lob" id="training-lob-' + index + '" value="' + lobName.replace(/"/g, '&quot;') + '" onchange="selectTrainingLob(\'' + lobName.replace(/'/g, "\\'") + '\')" style="transform: scale(1.2);">' +
+            '<label class="form-check-label fw-bold text-' + color + '" for="training-lob-' + index + '"><i class="' + icon + ' me-2"></i>' + lobName + '</label></div></div></div>';
+        container.appendChild(div);
+    });
+    section.style.display = 'block';
+    if (currentSelectedTrainingLob && lobNames.indexOf(currentSelectedTrainingLob) === -1) {
+        currentSelectedTrainingLob = null;
+        var badge = document.getElementById('training-selected-lob-badge');
+        if (badge) badge.textContent = 'Select a LOB above to configure training for each';
+    }
+    updateTrainingFormData();
+}
+
+// Select a LOB and show Training Details for that LOB
+function selectTrainingLob(lobName) {
+    if (currentSelectedTrainingLob) {
+        saveTrainingLobData(currentSelectedTrainingLob);
+    }
+    currentSelectedTrainingLob = lobName;
+    const perLobSection = document.getElementById('training-per-lob-section');
+    const badge = document.getElementById('training-selected-lob-badge');
+    if (perLobSection) perLobSection.style.display = 'block';
+    if (badge) badge.textContent = 'Training for: ' + lobName;
+    loadTrainingLobData(lobName);
+    updateTrainingFormData();
+}
+
+// Save current form values into trainingData for the given LOB
+function saveTrainingLobData(lobName) {
+    if (!trainingData[lobName]) trainingData[lobName] = {};
+    var ids = ['training_duration', 'training_duration_number', 'nesting_duration', 'nesting_duration_number', 'batch_size', 'support_training', 'client_trainer', 'internal_trainer', 'total_trainers'];
+    ids.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) trainingData[lobName][id] = el.value || (id === 'total_trainers' ? '0' : '');
+    });
+}
+
+// Load training data for the given LOB into the form
+function loadTrainingLobData(lobName) {
+    var data = trainingData[lobName] || {
+        training_duration: '', training_duration_number: '', nesting_duration: '', nesting_duration_number: '',
+        batch_size: '', support_training: '', client_trainer: '', internal_trainer: '', total_trainers: '0'
+    };
+    var ids = ['training_duration', 'training_duration_number', 'nesting_duration', 'nesting_duration_number', 'batch_size', 'support_training', 'client_trainer', 'internal_trainer', 'total_trainers'];
+    ids.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.value = data[id] !== undefined ? data[id] : (id === 'total_trainers' ? '0' : '');
+    });
+    var durationNum = document.getElementById('training-duration-number-container');
+    var nestingNum = document.getElementById('nesting-duration-number-container');
+    if (durationNum) durationNum.style.display = (data.training_duration && (String(data.training_duration).toLowerCase().indexOf('day') >= 0 || String(data.training_duration).toLowerCase().indexOf('week') >= 0)) ? 'block' : 'none';
+    if (nestingNum) nestingNum.style.display = (data.nesting_duration && (String(data.nesting_duration).toLowerCase().indexOf('day') >= 0 || String(data.nesting_duration).toLowerCase().indexOf('week') >= 0)) ? 'block' : 'none';
+}
+
+// Sync trainingData to hidden field
+function updateTrainingFormData() {
+    if (currentSelectedTrainingLob) saveTrainingLobData(currentSelectedTrainingLob);
+    var hidden = document.getElementById('lob-training-data');
+    if (hidden) hidden.value = JSON.stringify(trainingData);
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Calculate total trainers based on trainer selections
-    function calculateTotalTrainers() {
-        let total = 0;
-        
-        // Get values from both trainer fields
-        const clientField = document.querySelector('#trainer-details select[name="client_trainer"]');
-        const internalField = document.querySelector('#trainer-details select[name="internal_trainer"]');
-        
-        const client = parseInt(clientField?.value) || 0;
-        const internal = parseInt(internalField?.value) || 0;
-        total = client + internal;
-        
-        // Update total trainer field
-        const totalField = document.querySelector('#trainer-details input[name="total_trainers"]');
-        if (totalField) {
-            totalField.value = total;
-        }
+    // Pre-fill LOB count and names from Program Details (step 4)
+    var preselectedCount = {{ preselected_lob_count|tojson if preselected_lob_count is defined else '""' }};
+    var preselectedNames = {{ preselected_lob_names|tojson if preselected_lob_names is defined else '""' }};
+    var lobCountEl = document.getElementById('training_lob_count');
+    var lobNamesInput = document.getElementById('training-lob-names-input');
+    if (lobCountEl && preselectedCount !== '') lobCountEl.value = preselectedCount;
+    if (lobNamesInput && preselectedNames) lobNamesInput.value = preselectedNames;
+    var hiddenData = document.getElementById('lob-training-data');
+    if (hiddenData && hiddenData.value) {
+        try { trainingData = JSON.parse(hiddenData.value) || {}; } catch (e) { trainingData = {}; }
     }
-    
-    // Bind change listeners to trainer selects
-    document.querySelectorAll('select[name="client_trainer"], select[name="internal_trainer"]').forEach(el => {
+    if (lobNamesInput && lobNamesInput.value.trim()) setTimeout(processTrainingLobNames, 50);
+
+    function calculateTotalTrainers() {
+        var clientField = document.querySelector('#trainer-details select[name="client_trainer"]');
+        var internalField = document.querySelector('#trainer-details select[name="internal_trainer"]');
+        var total = (parseInt(clientField && clientField.value) || 0) + (parseInt(internalField && internalField.value) || 0);
+        var totalField = document.querySelector('#trainer-details input[name="total_trainers"]');
+        if (totalField) totalField.value = total;
+        updateTrainingFormData();
+    }
+    document.querySelectorAll('select[name="client_trainer"], select[name="internal_trainer"]').forEach(function(el) {
         el.addEventListener('change', calculateTotalTrainers);
     });
-    
-    // Initialize visibility if "Available" is already selected
-    const selectedAvailability = document.querySelector('input[name="training-availability"]:checked');
+    var trainingFieldIds = ['training_duration', 'training_duration_number', 'nesting_duration', 'nesting_duration_number', 'batch_size', 'support_training'];
+    trainingFieldIds.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('change', updateTrainingFormData);
+    });
+
+    function setupDurationDropdown(selectId, containerId) {
+        var selectEl = document.getElementById(selectId);
+        var container = document.getElementById(containerId);
+        if (!selectEl || !container) return;
+        function toggle() {
+            if (selectEl.value && selectEl.value !== '' && selectEl.value !== 'Select') {
+                if (String(selectEl.value).toLowerCase().indexOf('day') >= 0 || String(selectEl.value).toLowerCase().indexOf('week') >= 0)
+                    container.style.display = 'block';
+                else container.style.display = 'none';
+            } else container.style.display = 'none';
+            updateTrainingFormData();
+        }
+        selectEl.addEventListener('change', toggle);
+        toggle();
+    }
+    setupDurationDropdown('training_duration', 'training-duration-number-container');
+    setupDurationDropdown('nesting_duration', 'nesting-duration-number-container');
+
+    var lobCountField = document.getElementById('training_lob_count');
+    if (lobCountField) lobCountField.addEventListener('input', function() {
+        document.getElementById('training-lob-validation-message').style.display = 'none';
+        if (document.getElementById('training-lob-names-input').value.trim()) setTimeout(processTrainingLobNames, 100);
+    });
+    if (lobNamesInput) {
+        var debounce;
+        lobNamesInput.addEventListener('input', function() {
+            clearTimeout(debounce);
+            debounce = setTimeout(processTrainingLobNames, 300);
+        });
+    }
+
+    var selectedAvailability = document.querySelector('input[name="training-availability"]:checked');
     if (selectedAvailability && selectedAvailability.value === 'available') {
         document.getElementById('training-support-content').style.display = 'block';
-        document.getElementById('trainer-details').style.display = 'block';
+        document.getElementById('training-per-lob-section').style.display = 'block';
+        if (currentSelectedTrainingLob) {
+            document.getElementById('training-selected-lob-badge').textContent = 'Training for: ' + currentSelectedTrainingLob;
+            loadTrainingLobData(currentSelectedTrainingLob);
+        }
         calculateTotalTrainers();
     }
 });

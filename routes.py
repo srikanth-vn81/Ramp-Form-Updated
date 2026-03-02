@@ -93,16 +93,20 @@ FORM_STEPS = {
 def get_form_fields_for_step(step):
     """Get the list of form fields for a specific step"""
     step_fields = {
-        1: ['business_type', 'existing_business_select', 'client_name', 'ramp_start_date', 'ramp_end_date', 'ramp_requirement', 'ramp_requirement_type'],
+        1: [
+            'ramp_details_availability', 'business_type', 'existing_business_select',
+            'client_name', 'ramp_start_date', 'ramp_end_date', 'ramp_requirement',
+            'ramp_requirement_type', 'wio_enabled', 'wio_allocation',
+            'wah_enabled', 'wah_allocation'
+        ],
         2: ['requirement_type', 'requirement_value', 'geo_country', 'can_headcount', 'col_headcount',
-            'hkg_headcount', 'ind_headcount', 'mex_headcount', 'pan_headcount', 'phl_headcount', 
-            'pol_headcount', 'tto_headcount', 'usa_headcount'],
+            'egy_headcount', 'ind_headcount', 'phl_headcount', 'tto_headcount', 'usa_headcount'],
         3: ['recruitment_lead_time', 'hiring_capacity_weekly', 'hiring_capacity_monthly', 'recruitment_notes'],
         4: ['lob_count', 'lob_names', 'languages_supported', 'specify_languages', 'voice_inbound', 'voice_outbound', 
             'chat', 'email', 'back_office', 'social_sms', 'others', 'others_text'],
         5: ['ramp_start_availability', 'ramp_end_availability',
             'client_trainer', 'internal_trainer', 'total_trainers', 'training_duration',
-            'training_duration_number', 'nesting_duration', 'nesting_duration_number', 'batch_size'],
+            'training_duration_number', 'nesting_duration', 'nesting_duration_number', 'batch_size', 'support_training', 'lob_training_data'],
         6: ['supervisor_ratio', 'qa_ratio', 'trainer_ratio'],
         7: []  # Submit step has no form fields, just review and submit
     }
@@ -135,7 +139,7 @@ def save_step_data(step, form):
         server_data = load_server_session(session_uuid)
         
         sites_config = {}
-        country_codes = ['CAN', 'COL', 'HKG', 'IND', 'MEX', 'PAN', 'PHL', 'POL', 'TTO', 'USA']
+        country_codes = ['CAN', 'COL', 'EGY', 'IND', 'PHL', 'TTO', 'USA']
         metrics = ['site_location', 'agent_profile', 'lead_time', 'weekly_capacity', 'monthly_capacity']
         
         # Save sites count selection
@@ -273,6 +277,18 @@ def ramp_form_step(step):
     if step == 2:
         context['preselected_countries'] = form.geo_country.data or []
     
+    # For step 5 (Training Support), pass LOB count and names from Program Details to pre-fill
+    if step == 5:
+        server_data = load_server_session(session.get('session_uuid', '')) if 'session_uuid' in session else {}
+        form_data = server_data.get('form_data', {})
+        context['preselected_lob_count'] = form_data.get('lob_count') or ''
+        try:
+            lob_channel = form_data.get('lob_language_channel_data') or '{}'
+            lob_names_list = list((json.loads(lob_channel) if isinstance(lob_channel, str) else lob_channel).keys())
+            context['preselected_lob_names'] = ', '.join(lob_names_list) if lob_names_list else ''
+        except (TypeError, ValueError):
+            context['preselected_lob_names'] = ''
+    
     # For step 3 (Recruitment), pass country headcount data from step 2
     if step == 3:
         server_data = load_server_session(session.get('session_uuid', '')) if 'session_uuid' in session else {}
@@ -282,13 +298,10 @@ def ramp_form_step(step):
         # Country code to headcount field mapping
         country_field_mapping = {
             'CAN': 'can_headcount',
-            'COL': 'col_headcount', 
-            'HKG': 'hkg_headcount',
+            'COL': 'col_headcount',
+            'EGY': 'egy_headcount',
             'IND': 'ind_headcount',
-            'MEX': 'mex_headcount',
-            'PAN': 'pan_headcount',
             'PHL': 'phl_headcount',
-            'POL': 'pol_headcount',
             'TTO': 'tto_headcount',
             'USA': 'usa_headcount'
         }

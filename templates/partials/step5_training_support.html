@@ -18,7 +18,7 @@
 </div>
 
 <div class="row">
-    <div class="col-md-6 mb-3">
+    <div class="col-md-4 mb-3">
         <label for="training_duration" class="form-label fw-semibold">Training Duration</label>
         <select class="form-select" name="training_duration">
             <option value="">Select Duration</option>
@@ -28,9 +28,12 @@
             <option value="4-weeks">4 Weeks</option>
         </select>
     </div>
-    
-    <div class="col-md-6 mb-3">
-        <label for="batch_size" class="form-label fw-semibold">Batch Size</label>
+    <div class="col-md-4 mb-3">
+        <label for="batch_size" class="form-label fw-semibold">Training Class Size</label>
         {{ form.batch_size(class="form-control") }}
+    </div>
+    <div class="col-md-4 mb-3">
+        <label for="support_training" class="form-label fw-semibold">Support Training (SUP / QA / Trainer)</label>
+        {{ form.support_training(class="form-control") }}
     </div>
 </div>

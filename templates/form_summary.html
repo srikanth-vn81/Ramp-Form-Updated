@@ -52,7 +52,7 @@
                                         <strong>Total Trainers:</strong> {{ form_data.get('total_trainers', 'Not specified') }}
                                     </div>
                                 </div>
-                                {% if form_data.get('training_duration') or form_data.get('batch_size') %}
+                                {% if form_data.get('training_duration') or form_data.get('batch_size') or form_data.get('support_training') %}
                                 <div class="row mt-2">
                                     <div class="col-md-4">
                                         <strong>Training Duration:</strong> 
@@ -63,7 +63,10 @@
                                         {{ form_data.get('nesting_duration_number', '') }} {{ form_data.get('nesting_duration', '') }}
                                     </div>
                                     <div class="col-md-4">
-                                        <strong>Batch Size:</strong> {{ form_data.get('batch_size', 'Not specified') }}
+                                        <strong>Training Class Size:</strong> {{ form_data.get('batch_size', 'Not specified') }}
+                                        {% if form_data.get('support_training') %}
+                                        <br><strong>Support Training (SUP / QA / Trainer):</strong> {{ 'Before Ramp Starts' if form_data.get('support_training') == 'before_ramp' else 'During the Ramp' if form_data.get('support_training') == 'during_ramp' else form_data.get('support_training') }}
+                                        {% endif %}
                                     </div>
                                 </div>
                                 {% endif %}
@@ -167,14 +170,11 @@
                                             {% if form_data.get('col_headcount') and form_data.get('col_headcount') > 0 %}
                                             <div class="col-md-3"><span class="badge bg-secondary">COL: {{ form_data.get('col_headcount') }}</span></div>
                                             {% endif %}
-                                            {% if form_data.get('hkg_headcount') and form_data.get('hkg_headcount') > 0 %}
-                                            <div class="col-md-3"><span class="badge bg-secondary">HKG: {{ form_data.get('hkg_headcount') }}</span></div>
+                                            {% if form_data.get('egy_headcount') and form_data.get('egy_headcount') > 0 %}
+                                            <div class="col-md-3"><span class="badge bg-secondary">EGY: {{ form_data.get('egy_headcount') }}</span></div>
                                             {% endif %}
                                             {% if form_data.get('ind_headcount') and form_data.get('ind_headcount') > 0 %}
                                             <div class="col-md-3"><span class="badge bg-secondary">IND: {{ form_data.get('ind_headcount') }}</span></div>
-                                            {% endif %}
-                                            {% if form_data.get('mex_headcount') and form_data.get('mex_headcount') > 0 %}
-                                            <div class="col-md-3"><span class="badge bg-secondary">MEX: {{ form_data.get('mex_headcount') }}</span></div>
                                             {% endif %}
                                             {% if form_data.get('phl_headcount') and form_data.get('phl_headcount') > 0 %}
                                             <div class="col-md-3"><span class="badge bg-secondary">PHL: {{ form_data.get('phl_headcount') }}</span></div>

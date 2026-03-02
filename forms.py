@@ -10,6 +10,11 @@ class MultiCheckboxField(SelectMultipleField):
 
 class RampInputForm(FlaskForm):
     # Ramp Details (Step 1)
+    ramp_details_availability = RadioField(
+        'Ramp Details Availability',
+        choices=[('available', 'Available'), ('not_available', 'Not Available')],
+        validators=[Optional()]
+    )
     business_type = RadioField(
         'Business Type',
         choices=[('new_business', 'New Business'), ('existing_business', 'Existing Business')],
@@ -28,6 +33,17 @@ class RampInputForm(FlaskForm):
         'Requirement Type',
         choices=[('', 'Select Type'), ('FTE', 'FTE'), ('HC', 'HC')],
         validators=[Optional()]
+    )
+    # Agent configuration & allocation
+    wio_enabled = BooleanField('WIO')
+    wio_allocation = IntegerField(
+        'WIO Allocation %',
+        validators=[Optional(), NumberRange(min=0, max=100)]
+    )
+    wah_enabled = BooleanField('WAH')
+    wah_allocation = IntegerField(
+        'WAH Allocation %',
+        validators=[Optional(), NumberRange(min=0, max=100)]
     )
     
     # Ramp date availability fields (for Step 1)
@@ -96,8 +112,17 @@ class RampInputForm(FlaskForm):
     )
     
     batch_size = SelectField(
-        'Batch Size',
+        'Training Class Size',
         choices=[('', 'Select')] + [(str(i), str(i)) for i in range(5, 55, 5)],
+        validators=[Optional()]
+    )
+    support_training = SelectField(
+        'Support Training (SUP / QA / Trainer)',
+        choices=[
+            ('', 'Select'),
+            ('before_ramp', 'Before Ramp Starts'),
+            ('during_ramp', 'During the Ramp')
+        ],
         validators=[Optional()]
     )
     
@@ -136,6 +161,8 @@ class RampInputForm(FlaskForm):
     
     # Dynamic LOB Language & Channel Support Data (JSON)
     lob_language_channel_data = HiddenField('LOB Language Channel Data', validators=[Optional()])
+    # Per-LOB Training Support Data (JSON)
+    lob_training_data = HiddenField('LOB Training Data', validators=[Optional()])
     
     # Location Details
     requirement_type = SelectField(
@@ -153,12 +180,9 @@ class RampInputForm(FlaskForm):
         choices=[
             ('CAN', 'Canada'),
             ('COL', 'Colombia'),
-            ('HKG', 'Hong Kong'),
+            ('EGY', 'Egypt'),
             ('IND', 'India'),
-            ('MEX', 'Mexico'),
-            ('PAN', 'Panama'),
             ('PHL', 'Philippines'),
-            ('POL', 'Poland'),
             ('TTO', 'Trinidad and Tobago'),
             ('USA', 'USA')
         ],
@@ -168,12 +192,9 @@ class RampInputForm(FlaskForm):
     # Country headcount distribution
     can_headcount = IntegerField('Canada Headcount', validators=[Optional(), NumberRange(min=0)], default=0)
     col_headcount = IntegerField('Colombia Headcount', validators=[Optional(), NumberRange(min=0)], default=0)
-    hkg_headcount = IntegerField('Hong Kong Headcount', validators=[Optional(), NumberRange(min=0)], default=0)
+    egy_headcount = IntegerField('Egypt Headcount', validators=[Optional(), NumberRange(min=0)], default=0)
     ind_headcount = IntegerField('India Headcount', validators=[Optional(), NumberRange(min=0)], default=0)
-    mex_headcount = IntegerField('Mexico Headcount', validators=[Optional(), NumberRange(min=0)], default=0)
-    pan_headcount = IntegerField('Panama Headcount', validators=[Optional(), NumberRange(min=0)], default=0)
     phl_headcount = IntegerField('Philippines Headcount', validators=[Optional(), NumberRange(min=0)], default=0)
-    pol_headcount = IntegerField('Poland Headcount', validators=[Optional(), NumberRange(min=0)], default=0)
     tto_headcount = IntegerField('Trinidad and Tobago Headcount', validators=[Optional(), NumberRange(min=0)], default=0)
     usa_headcount = IntegerField('USA Headcount', validators=[Optional(), NumberRange(min=0)], default=0)
     

@@ -3,48 +3,27 @@
 {% block title %}Program Details - WFM Analytics{% endblock %}
 
 {% block form_content %}
-<!-- Program Details Availability Section -->
-<div class="row mb-4">
-    <div class="col-lg-8 mx-auto">
-        <div class="mb-4">
-            <div class="form-label fw-bold text-success mb-3">
-                <i class="fas fa-question-circle me-2"></i>Program Details Availability
-            </div>
-            <div class="card border-0 shadow-sm bg-light">
-                <div class="card-body p-4">
-                    <div class="row g-3">
-                        <div class="col-12">
-                            <label class="form-label fw-bold text-dark mb-3">
-                                Do you have Program Details?
-                            </label>
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <div class="form-check form-check-inline p-3 border rounded bg-white shadow-sm">
-                                        <input class="form-check-input" type="radio" name="program-availability" id="program-available" value="available" onchange="toggleProgramDetails()">
-                                        <label class="form-check-label fw-bold text-success ms-2" for="program-available">
-                                            <i class="fas fa-check-circle me-2"></i>Available
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-check form-check-inline p-3 border rounded bg-white shadow-sm">
-                                        <input class="form-check-input" type="radio" name="program-availability" id="program-unavailable" value="unavailable" onchange="toggleProgramDetails()">
-                                        <label class="form-check-label fw-bold text-secondary ms-2" for="program-unavailable">
-                                            <i class="fas fa-times-circle me-2"></i>Currently Unavailable
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between">
+                <h6 class="card-title mb-0 fw-bold">
+                    <i class="fas fa-graduation-cap me-2"></i>Program Details
+                </h6>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <div class="form-check form-check-inline p-1 mb-0">
+                        <input class="form-check-input" type="radio" name="program-availability" id="program-available" value="available" onchange="toggleProgramDetails()">
+                        <label class="form-check-label small fw-semibold text-white-50 ms-1" for="program-available">Available</label>
+                    </div>
+                    <div class="form-check form-check-inline p-1 mb-0">
+                        <input class="form-check-input" type="radio" name="program-availability" id="program-unavailable" value="unavailable" onchange="toggleProgramDetails()">
+                        <label class="form-check-label small fw-semibold text-white-50 ms-1" for="program-unavailable">Unavailable</label>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
-
-<!-- Program Details Content (Initially Hidden) -->
-<div id="program-details-content" style="display: none;">
+            <div class="card-body">
+                <!-- Program Details Content (Initially Hidden) -->
+                <div id="program-details-content" style="display: none;">
 <!-- LOB Details Card -->
 <div class="row mb-4" id="lob-details-section">
     <div class="col-lg-8 mx-auto">
@@ -158,100 +137,14 @@
     </div>
 </div>
 
-<!-- Main Program Details Section (When Available) -->
-<div class="row mt-4" id="main-program-details-section" style="display: none;">
-    <div class="col-lg-8 mx-auto">
-        <div class="card border shadow-sm">
-            <div class="card-header bg-primary text-white">
-                <h6 class="card-title mb-0 fw-bold">
-                    <i class="fas fa-graduation-cap me-2"></i>Program Details
-                </h6>
-            </div>
-            <div class="card-body">
-                <div class="row g-3">
-                    <div class="col-md-4">
-                        <label class="form-label">Training Duration</label>
-                        <div class="d-flex gap-2 align-items-center">
-                            <div class="flex-shrink-0" style="min-width: 100px;">
-                                {{ form.training_duration(class="form-select", id="main-training-duration") }}
-                            </div>
-                            <div id="main-training-duration-number-container" style="display: none; min-width: 80px;">
-                                {{ form.training_duration_number(class="form-select", id="main-training-duration-number") }}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Nesting Duration</label>
-                        <div class="d-flex gap-2 align-items-center">
-                            <div class="flex-shrink-0" style="min-width: 100px;">
-                                {{ form.nesting_duration(class="form-select", id="main-nesting-duration") }}
-                            </div>
-                            <div id="main-nesting-duration-number-container" style="display: none; min-width: 80px;">
-                                {{ form.nesting_duration_number(class="form-select", id="main-nesting-duration-number") }}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Batch Size</label>
-                        {{ form.batch_size(class="form-select", id="main-batch-size") }}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Additional Training Details Section (Separate) -->
-<div class="row mt-4" id="additional-training-section" style="display: none;">
-    <div class="col-lg-8 mx-auto">
-        <div class="card border shadow-sm">
-            <div class="card-header bg-primary text-white">
-                <h6 class="card-title mb-0 fw-bold">
-                    <i class="fas fa-graduation-cap me-2"></i>Program Details
-                </h6>
-            </div>
-            <div class="card-body">
-                <div class="row g-3">
-                    <div class="col-md-4">
-                        <label class="form-label">Training Duration</label>
-                        <div class="d-flex gap-2 align-items-center">
-                            <div class="flex-shrink-0" style="min-width: 100px;">
-                                {{ form.training_duration(class="form-select") }}
-                            </div>
-                            <div id="training-duration-number-container" style="display: none; min-width: 80px;">
-                                {{ form.training_duration_number(class="form-select") }}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Nesting Duration</label>
-                        <div class="d-flex gap-2 align-items-center">
-                            <div class="flex-shrink-0" style="min-width: 100px;">
-                                {{ form.nesting_duration(class="form-select") }}
-                            </div>
-                            <div id="nesting-duration-number-container" style="display: none; min-width: 80px;">
-                                {{ form.nesting_duration_number(class="form-select") }}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Batch Size</label>
-                        {{ form.batch_size(class="form-select") }}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Static Language & Channel Support Section -->
+<!-- Language Support Section (separate card) -->
 <div class="row mt-4" id="language-channel-section" style="display: none;">
     <div class="col-lg-8 mx-auto">
-        <div class="card border shadow-sm">
+        <div class="card border shadow-sm mb-4">
             <div class="card-header bg-primary text-white">
                 <div class="d-flex justify-content-between align-items-center">
                     <h6 class="card-title mb-0 fw-bold">
-                        <i class="fas fa-cog me-2"></i>Language & Channel Support
+                        <i class="fas fa-globe me-2"></i>Expected Language Support
                         <small class="badge bg-light text-primary ms-2" id="selected-lob-badge">Select a LOB</small>
                     </h6>
                     <span class="badge bg-light text-primary">
@@ -260,27 +153,26 @@
                 </div>
             </div>
             <div class="card-body p-4">
-                
-                <!-- Language Support Section -->
-                <div class="mb-4">
-                    <h6 class="mb-3 fw-bold text-dark">
-                        <i class="fas fa-globe me-2"></i>Languages Supported
-                    </h6>
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            {{ form.languages_supported(class="form-select", id="languages-supported") }}
-                        </div>
-                        <div class="col-md-6" id="specify-languages-container" style="display: none;">
-                            {{ form.specify_languages(class="form-control", id="specify-languages", placeholder="Specify the Languages (e.g., English, Spanish, French)") }}
-                        </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        {{ form.languages_supported(class="form-select", id="languages-supported") }}
+                    </div>
+                    <div class="col-md-6" id="specify-languages-container" style="display: none;">
+                        {{ form.specify_languages(class="form-control", id="specify-languages", placeholder="Specify the Languages (e.g., English, Spanish, French)") }}
                     </div>
                 </div>
-                
-                <hr class="my-4">
-                
-                <!-- Channel Support Section -->
+            </div>
+        </div>
+
+        <!-- Channels Section (separate card) -->
+        <div class="card border shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h6 class="card-title mb-0 fw-bold">
+                    <i class="fas fa-signal me-2"></i>Channels
+                </h6>
+            </div>
+            <div class="card-body p-4">
                 <div class="channel-support">
-                    
                     <!-- Voice Channels -->
                     <div class="mb-4">
                         <h6 class="mb-3 fw-bold text-dark">
@@ -305,7 +197,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <!-- Digital Channels -->
                     <div class="mb-4">
                         <h6 class="mb-3 fw-bold text-dark">
@@ -342,9 +234,9 @@
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Others Section -->
-                    <div class="mb-3">
+
+                    <!-- Others -->
+                    <div class="mb-0">
                         <div class="form-check">
                             {{ form.others(class="form-check-input", id="others-toggle", onchange="toggleOthersText()") }}
                             <label class="form-check-label" for="others-toggle">
@@ -365,11 +257,15 @@
 {{ form.lob_language_channel_data(id="lob-language-channel-data") }}
 </div> <!-- End of program-details-content -->
 
-<!-- Save Button at End of Form -->
-<div class="text-end mt-3">
-    <button type="submit" name="action" value="save" class="btn btn-sm btn-outline-primary" title="Save Progress">
-        <i class="fas fa-save me-1" style="font-size: 0.75rem;"></i>Save
-    </button>
+                <!-- Save Button at End of Form -->
+                <div class="text-end mt-3">
+                    <button type="submit" name="action" value="save" class="btn btn-sm btn-outline-primary" title="Save Progress">
+                        <i class="fas fa-save me-1" style="font-size: 0.75rem;"></i>Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 {% endblock %}
@@ -386,132 +282,24 @@ function toggleProgramDetails() {
     const availability = selectedRadio ? selectedRadio.value : '';
     const content = document.getElementById('program-details-content');
     const lobSection = document.getElementById('lob-details-section');
-    const mainProgramSection = document.getElementById('main-program-details-section');
-    const additionalTrainingSection = document.getElementById('additional-training-section');
     const languageChannelSection = document.getElementById('language-channel-section');
     
     if (availability === 'available') {
-        // Show all sections for available program
         content.style.display = 'block';
         if (lobSection) lobSection.style.display = 'block';
-        if (mainProgramSection) mainProgramSection.style.display = 'block';
-        if (additionalTrainingSection) additionalTrainingSection.style.display = 'none'; // Hide to avoid conflicts
         if (languageChannelSection) languageChannelSection.style.display = 'block';
-        
-        // Enable main section fields and disable additional section fields
-        toggleFieldStates('main', true);
-        toggleFieldStates('additional', false);
-        removeMandatoryHighlighting();
     } else if (availability === 'unavailable') {
-        // Show only Additional Training Details for unavailable program
         content.style.display = 'block';
         if (lobSection) lobSection.style.display = 'none';
-        if (mainProgramSection) mainProgramSection.style.display = 'none';
-        if (additionalTrainingSection) additionalTrainingSection.style.display = 'block';
         if (languageChannelSection) languageChannelSection.style.display = 'none';
-        
-        // Enable additional section fields and disable main section fields
-        toggleFieldStates('main', false);
-        toggleFieldStates('additional', true);
-        
-        // Highlight mandatory fields in Additional Training Details
-        highlightMandatoryFields();
-        
-        // Clear LOB and language/channel data only
         clearLobAndChannelData();
     } else {
-        // Hide everything if nothing selected
         content.style.display = 'none';
-        toggleFieldStates('main', false);
-        toggleFieldStates('additional', false);
         clearProgramFormData();
     }
 }
 
-// Toggle field states to avoid duplicate form submissions
-function toggleFieldStates(section, enabled) {
-    let fieldIds = [];
-    
-    if (section === 'main') {
-        fieldIds = [
-            'main-training-duration',
-            'main-training-duration-number',
-            'main-nesting-duration', 
-            'main-nesting-duration-number',
-            'main-batch-size'
-        ];
-    } else if (section === 'additional') {
-        fieldIds = [
-            'training_duration',
-            'training_duration_number',
-            'nesting_duration',
-            'nesting_duration_number', 
-            'batch_size'
-        ];
-    }
-    
-    fieldIds.forEach(fieldId => {
-        const field = document.getElementById(fieldId);
-        if (field) {
-            field.disabled = !enabled;
-            if (!enabled) {
-                field.value = ''; // Clear value when disabling
-            }
-        }
-    });
-}
-
-// Show mandatory fields message for Additional Training Details
-function highlightMandatoryFields() {
-    // Add a message above the Additional Training Details section
-    const additionalTrainingSection = document.getElementById('additional-training-section');
-    if (additionalTrainingSection) {
-        // Remove any existing message
-        const existingMessage = document.getElementById('mandatory-fields-message');
-        if (existingMessage) {
-            existingMessage.remove();
-        }
-        
-        // Create new message
-        const messageDiv = document.createElement('div');
-        messageDiv.id = 'mandatory-fields-message';
-        messageDiv.className = 'alert alert-info mb-3';
-        messageDiv.innerHTML = '<i class="fas fa-info-circle me-2"></i><strong>Please enter the mandatory fields:</strong> Training Duration, Nesting Duration, and Batch Size are required for the unavailable program.';
-        
-        // Insert before the Additional Training section
-        additionalTrainingSection.parentNode.insertBefore(messageDiv, additionalTrainingSection);
-    }
-    
-    // Set fields as required for validation
-    const trainingDuration = document.getElementById('training_duration');
-    if (trainingDuration) trainingDuration.required = true;
-    
-    const nestingDuration = document.getElementById('nesting_duration');
-    if (nestingDuration) nestingDuration.required = true;
-    
-    const batchSize = document.getElementById('batch_size');
-    if (batchSize) batchSize.required = true;
-}
-
-// Remove mandatory field highlighting
-function removeMandatoryHighlighting() {
-    // Remove the mandatory fields message
-    const existingMessage = document.getElementById('mandatory-fields-message');
-    if (existingMessage) {
-        existingMessage.remove();
-    }
-    
-    // Remove required attribute from fields
-    const fields = ['training_duration', 'nesting_duration', 'batch_size'];
-    fields.forEach(fieldId => {
-        const field = document.getElementById(fieldId);
-        if (field) {
-            field.required = false;
-        }
-    });
-}
-
-// Clear only LOB and channel data (keep training details)
+// Clear only LOB and channel data
 function clearLobAndChannelData() {
     // Clear LOB names input
     const lobNamesInput = document.getElementById('lob-names-input');
@@ -562,10 +350,6 @@ function clearProgramFormData() {
     // Clear checkbox container
     const lobCheckboxesContainer = document.getElementById('lob-checkboxes-container');
     if (lobCheckboxesContainer) lobCheckboxesContainer.innerHTML = '';
-    
-    // Hide additional training and language & channel sections
-    const additionalTrainingSection = document.getElementById('additional-training-section');
-    if (additionalTrainingSection) additionalTrainingSection.style.display = 'none';
     
     const languageChannelSection = document.getElementById('language-channel-section');
     if (languageChannelSection) languageChannelSection.style.display = 'none';
@@ -882,10 +666,6 @@ function selectLob(lobName) {
     // Set new selected LOB
     currentSelectedLob = lobName;
     
-    // Show Additional Training Details section first, then Language & Channel Support section
-    const additionalTrainingSection = document.getElementById('additional-training-section');
-    if (additionalTrainingSection) additionalTrainingSection.style.display = 'block';
-    
     const languageChannelSection = document.getElementById('language-channel-section');
     languageChannelSection.style.display = 'block';
     
@@ -1138,46 +918,6 @@ function updateFormData() {
     console.log('LOB Form Data Updated:', lobData);
 }
 
-// Setup Training Duration dropdowns for both sections
-function setupTrainingDurationDropdowns() {
-    // Main Program Details section dropdowns
-    setupDropdownBehavior('main-training-duration', 'main-training-duration-number-container');
-    setupDropdownBehavior('main-nesting-duration', 'main-nesting-duration-number-container');
-    
-    // Additional Training Details section dropdowns
-    setupDropdownBehavior('training_duration', 'training-duration-number-container');
-    setupDropdownBehavior('nesting_duration', 'nesting-duration-number-container');
-}
-
-// Generic function to setup dropdown behavior
-function setupDropdownBehavior(selectId, containerIds) {
-    const selectElement = document.getElementById(selectId);
-    const container = document.getElementById(containerIds);
-    
-    if (selectElement && container) {
-        selectElement.addEventListener('change', function() {
-            // Show number input for specific selections (like "Days", "Weeks", etc.)
-            if (this.value && this.value !== '' && this.value !== 'Select') {
-                // You can customize this logic based on which values should show the number input
-                if (this.value.includes('day') || this.value.includes('week') || this.value.includes('month')) {
-                    container.style.display = 'block';
-                } else {
-                    container.style.display = 'none';
-                }
-            } else {
-                container.style.display = 'none';
-            }
-        });
-        
-        // Initialize on page load
-        if (selectElement.value && selectElement.value !== '' && selectElement.value !== 'Select') {
-            if (selectElement.value.includes('day') || selectElement.value.includes('week') || selectElement.value.includes('month')) {
-                container.style.display = 'block';
-            }
-        }
-    }
-}
-
 // Initialize the form when the page loads
 document.addEventListener('DOMContentLoaded', function() {
     console.log('WFM Analytics - Program Details Form initialized');
@@ -1186,7 +926,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const availableRadio = document.getElementById('program-available');
     const unavailableRadio = document.getElementById('program-unavailable');
     
-    if (availableRadio && availableRadio.checked) {
+    if ((availableRadio && availableRadio.checked) || (unavailableRadio && unavailableRadio.checked)) {
         toggleProgramDetails();
     }
     
@@ -1312,9 +1052,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
-    
-    // Training Duration dropdowns for both sections
-    setupTrainingDurationDropdowns();
     
     // Form submission validation
     const form = document.querySelector('form');

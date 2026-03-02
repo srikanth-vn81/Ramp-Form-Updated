@@ -275,7 +275,8 @@ class RampFormController {
         const fields = [
             'training_duration',
             'nesting_duration',
-            'batch_size'
+            'batch_size',
+            'support_training'
         ];
 
         fields.forEach(fieldId => {

@@ -4,48 +4,30 @@
 <div class="row">
     <div class="col-lg-8 mx-auto">
         <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
+            <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between">
                 <h6 class="card-title mb-0">
                     <i class="fas fa-info-circle me-2"></i>Ramp Details
                 </h6>
-            </div>
-            <div class="card-body">
-                <!-- Business Type Selection -->
-                <div class="mb-4">
-                    <div class="form-label fw-bold text-primary mb-3">
-                        <i class="fas fa-question-circle me-2"></i>Is this a new business or existing business?
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <div class="form-check form-check-inline p-1 mb-0">
+                        <input class="form-check-input" type="radio" name="business_type" id="new-business" value="new_business" onchange="toggleBusinessType()"
+                               {% if form.business_type.data == 'new_business' %}checked{% endif %}>
+                        <label class="form-check-label small fw-semibold text-white-50 ms-1" for="new-business">
+                            New
+                        </label>
                     </div>
-                    <div class="card border-0 shadow-sm bg-light">
-                        <div class="card-body p-4">
-                            <div class="row g-3">
-                                <div class="col-12">
-                                    <div class="row g-3">
-                                        <div class="col-md-6">
-                                            <div class="form-check form-check-inline p-3 border rounded bg-white shadow-sm">
-                                                <input class="form-check-input" type="radio" name="business_type" id="new-business" value="new_business" onchange="toggleBusinessType()">
-                                                <label class="form-check-label fw-bold text-primary ms-2" for="new-business">
-                                                    <i class="fas fa-plus-circle me-2"></i>New Business
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-check form-check-inline p-3 border rounded bg-white shadow-sm">
-                                                <input class="form-check-input" type="radio" name="business_type" id="existing-business" value="existing_business" onchange="toggleBusinessType()">
-                                                <label class="form-check-label fw-bold text-info ms-2" for="existing-business">
-                                                    <i class="fas fa-building me-2"></i>Existing Business
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="form-check form-check-inline p-1 mb-0">
+                        <input class="form-check-input" type="radio" name="business_type" id="existing-business" value="existing_business" onchange="toggleBusinessType()"
+                               {% if form.business_type.data == 'existing_business' %}checked{% endif %}>
+                        <label class="form-check-label small fw-semibold text-white-50 ms-1" for="existing-business">
+                            Existing
+                        </label>
                     </div>
                 </div>
-
+            </div>
+            <div class="card-body">
                 <!-- Main Form Content (Initially Hidden) -->
                 <div id="main-form-content" style="display: none;">
-                    <!-- Client Details Section -->
                     <div class="row g-3 mb-4">
                         <!-- Existing Business Dropdown (Hidden by default) -->
                         <div class="col-md-6" id="existing-business-section" style="display: none;">
@@ -58,7 +40,7 @@
                             <label class="form-label fw-semibold required">Client Name</label>
                             {{ form.client_name(class="form-control", id="client-name-input", placeholder="Enter client name") }}
                         </div>
-                        
+
                         <!-- Ramp Requirement -->
                         <div class="col-md-6">
                             <label class="form-label fw-semibold required">Ramp Requirement</label>
@@ -68,6 +50,48 @@
                                 </div>
                                 <div class="flex-shrink-0" id="requirement-type-container" style="display: none; min-width: 100px;">
                                     {{ form.ramp_requirement_type(class="form-select", id="ramp-requirement-type") }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agent Configuration & Allocation -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Select Agent Configuration &amp; Allocation %</label>
+                            <div class="card border-0 shadow-sm bg-light">
+                                <div class="card-body py-3 px-3">
+                                    <div class="row g-3 align-items-center">
+                                        <div class="col-md-6">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="form-check mb-0">
+                                                    {{ form.wio_enabled(class="form-check-input", id="wio-enabled") }}
+                                                    <label class="form-check-label fw-semibold ms-2" for="wio-enabled">WIO</label>
+                                                </div>
+                                                <div class="ms-3 flex-grow-1">
+                                                    {{ form.wio_allocation(class="form-control text-end", id="wio-allocation", placeholder="0", min="0", max="100") }}
+                                                </div>
+                                                <span class="text-muted small fw-semibold">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="form-check mb-0">
+                                                    {{ form.wah_enabled(class="form-check-input", id="wah-enabled") }}
+                                                    <label class="form-check-label fw-semibold ms-2" for="wah-enabled">WAH</label>
+                                                </div>
+                                                <div class="ms-3 flex-grow-1">
+                                                    {{ form.wah_allocation(class="form-control text-end", id="wah-allocation", placeholder="0", min="0", max="100") }}
+                                                </div>
+                                                <span class="text-muted small fw-semibold">%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2">
+                                        <small class="text-muted fst-italic">
+                                            You can enable WIO and/or WAH and enter the allocation percentage for each.
+                                        </small>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -100,7 +124,7 @@
                                         </div>
                                         <div class="mt-2" id="ramp-start-help-text" style="display: none;">
                                             <small class="form-text text-muted fst-italic">
-                                                <i class="fas fa-info-circle me-1"></i>Default: 60 days from today (you can select any date)
+                                                <i class="fas fa-info-circle me-1"></i>Default: 60 days from today
                                             </small>
                                         </div>
                                     </div>
@@ -203,7 +227,7 @@
 
 {% block extra_js %}
 <script>
-// Toggle main form content and client sections based on business type selection
+// Toggle client sections based on business type selection
 function toggleBusinessType() {
     const selectedBusinessType = document.querySelector('input[name="business_type"]:checked');
     const mainFormContent = document.getElementById('main-form-content');
@@ -211,52 +235,57 @@ function toggleBusinessType() {
     const clientNameSection = document.getElementById('client-name-section');
     const existingBusinessSelect = document.getElementById('existing-business-select');
     const clientNameInput = document.getElementById('client-name-input');
-    
-    if (selectedBusinessType) {
-        // Show main form content
+
+    if (!mainFormContent || !existingBusinessSection || !clientNameSection) {
+        return;
+    }
+
+    if (selectedBusinessType && selectedBusinessType.value === 'new_business') {
         mainFormContent.style.display = 'block';
-        
-        if (selectedBusinessType.value === 'new_business') {
-            // Show client name field, hide existing business dropdown
-            clientNameSection.style.display = 'block';
-            existingBusinessSection.style.display = 'none';
-            // Clear existing business selection
-            if (existingBusinessSelect) existingBusinessSelect.value = '';
-            
-        } else if (selectedBusinessType.value === 'existing_business') {
-            // Show existing business dropdown, hide client name field
-            existingBusinessSection.style.display = 'block';
-            clientNameSection.style.display = 'none';
-            // Clear client name
-            if (clientNameInput) clientNameInput.value = '';
-        }
+        clientNameSection.style.display = 'block';
+        existingBusinessSection.style.display = 'none';
+        if (existingBusinessSelect) existingBusinessSelect.value = '';
+    } else if (selectedBusinessType && selectedBusinessType.value === 'existing_business') {
+        mainFormContent.style.display = 'block';
+        existingBusinessSection.style.display = 'block';
+        clientNameSection.style.display = 'none';
+        if (clientNameInput) clientNameInput.value = '';
     } else {
-        // Hide main form content when no business type is selected
         mainFormContent.style.display = 'none';
         existingBusinessSection.style.display = 'none';
         clientNameSection.style.display = 'none';
-        // Clear both fields
-        if (existingBusinessSelect) existingBusinessSelect.value = '';
-        if (clientNameInput) clientNameInput.value = '';
     }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+    const DEFAULT_RAMP_START_DAYS = 60;
+
     // Get date input elements first
     const rampStartDateInput = document.getElementById('ramp-start-date');
     const rampEndDateInput = document.getElementById('ramp-end-date');
     const rampStartAvailability = document.getElementById('ramp_start_availability');
     const rampEndAvailability = document.getElementById('ramp_end_availability');
+
+    function getDefaultRampStartDate() {
+        const today = new Date();
+        const defaultDate = new Date(today);
+        defaultDate.setDate(today.getDate() + DEFAULT_RAMP_START_DAYS);
+        return defaultDate;
+    }
     
     // Validate ramp end date function
     function updateEndDateMin() {
         if (rampStartDateInput && rampEndDateInput && rampStartDateInput.value) {
-            rampEndDateInput.min = rampStartDateInput.value;
+            // Ramp End Date must be strictly greater than Ramp Start Date
+            const startDate = new Date(`${rampStartDateInput.value}T00:00:00`);
+            const minEndDate = new Date(startDate);
+            minEndDate.setDate(startDate.getDate() + 1);
+            rampEndDateInput.min = formatDate(minEndDate);
             
             // If end date is less than start date, clear it
-            if (rampEndDateInput.value && rampEndDateInput.value < rampStartDateInput.value) {
+            if (rampEndDateInput.value && rampEndDateInput.value <= rampStartDateInput.value) {
                 rampEndDateInput.value = '';
-                showDateValidationError('Ramp End Date cannot be earlier than Ramp Start Date');
+                showDateValidationError('Ramp End Date should be greater than Ramp Start Date');
             }
         }
     }
@@ -280,9 +309,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     if (availabilityId === 'ramp_start_availability') {
                         const rampStartInput = document.getElementById('ramp-start-date');
                         if (rampStartInput && !rampStartInput.value) {
-                            const today = new Date();
-                            const defaultDate = new Date(today);
-                            defaultDate.setDate(today.getDate() + 60);
+                            const defaultDate = getDefaultRampStartDate();
                             rampStartInput.value = formatDate(defaultDate);
                             updateEndDateMin(); // Update min date for end date
                         }
@@ -374,7 +401,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 
                 const formattedDate = formatDate(minDate);
-                rampStartDateInput.min = formattedDate;
                 
                 // Auto-set the ramp start date to the minimum date for lead time selections
                 if (selection === '30' || selection === '60') {
@@ -417,7 +443,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     
     // Show validation error
-    function showDateValidationError(message) {
+    function showDateValidationError(message, targetField = 'end') {
         // Remove existing error
         const existingError = document.getElementById('date-validation-error');
         if (existingError) {
@@ -430,9 +456,12 @@ document.addEventListener('DOMContentLoaded', function() {
         errorDiv.className = 'alert alert-danger mt-2';
         errorDiv.innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i>${message}`;
         
-        const endDateContainer = rampEndDateInput.closest('.col-md-6');
-        if (endDateContainer) {
-            endDateContainer.appendChild(errorDiv);
+        const targetContainer = targetField === 'start' && rampStartDateInput
+            ? rampStartDateInput.closest('.col-md-6')
+            : rampEndDateInput.closest('.col-md-6');
+
+        if (targetContainer) {
+            targetContainer.appendChild(errorDiv);
             
             // Auto-remove after 5 seconds
             setTimeout(() => {
@@ -445,15 +474,22 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Add event listener for start date changes
     if (rampStartDateInput) {
-        rampStartDateInput.addEventListener('change', updateEndDateMin);
+        rampStartDateInput.addEventListener('change', function() {
+            const defaultStartDate = formatDate(getDefaultRampStartDate());
+            if (this.value && this.value < defaultStartDate) {
+                showDateValidationError('Less than default days', 'start');
+                window.alert('Less than default days please');
+            }
+            updateEndDateMin();
+        });
     }
     
     // Add event listener for end date validation
     if (rampEndDateInput) {
         rampEndDateInput.addEventListener('change', function() {
-            if (this.value && rampStartDateInput.value && this.value < rampStartDateInput.value) {
+            if (this.value && rampStartDateInput.value && this.value <= rampStartDateInput.value) {
                 this.value = '';
-                showDateValidationError('Ramp End Date cannot be earlier than Ramp Start Date');
+                showDateValidationError('Ramp End Date should be greater than Ramp Start Date');
             }
         });
     }
@@ -509,13 +545,46 @@ document.addEventListener('DOMContentLoaded', function() {
     
     setupRequirementTypeDropdown();
     
-    // Initialize business type functionality
+    // Agent configuration (WIO / WAH) allocation toggle
+    function setupAgentConfigurationAllocation() {
+        const wioEnabled = document.getElementById('wio-enabled');
+        const wahEnabled = document.getElementById('wah-enabled');
+        const wioAllocation = document.getElementById('wio-allocation');
+        const wahAllocation = document.getElementById('wah-allocation');
+        
+        function syncState(checkbox, input) {
+            if (!checkbox || !input) return;
+            if (checkbox.checked) {
+                input.disabled = false;
+            } else {
+                input.disabled = true;
+                input.value = input.value || '';
+            }
+        }
+        
+        if (wioEnabled && wioAllocation) {
+            wioEnabled.addEventListener('change', function() {
+                syncState(wioEnabled, wioAllocation);
+            });
+            syncState(wioEnabled, wioAllocation);
+        }
+        
+        if (wahEnabled && wahAllocation) {
+            wahEnabled.addEventListener('change', function() {
+                syncState(wahEnabled, wahAllocation);
+            });
+            syncState(wahEnabled, wahAllocation);
+        }
+    }
+    
+    setupAgentConfigurationAllocation();
+    
     const businessTypeRadios = document.querySelectorAll('input[name="business_type"]');
     businessTypeRadios.forEach(radio => {
         radio.addEventListener('change', toggleBusinessType);
     });
     
-    // Initialize on page load if business type is already selected
+    // Initialize on page load
     toggleBusinessType();
     
     // Form initialized
